@@ -1,0 +1,560 @@
+This file is a merged representation of a subset of the codebase, containing files not matching ignore patterns, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of a subset of the repository's contents that is considered the most important context.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching these patterns are excluded: TestHtmlToPdf/wwwroot/**, .vs/**, TestHtmlToPdf/bin/**, TestHtmlToPdf/obj/**
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+TestHtmlToPdf.sln
+TestHtmlToPdf/appsettings.Development.json
+TestHtmlToPdf/appsettings.json
+TestHtmlToPdf/Controllers/HomeController.cs
+TestHtmlToPdf/Controllers/TestHtmlToPdfController.cs
+TestHtmlToPdf/Models/ErrorViewModel.cs
+TestHtmlToPdf/Program.cs
+TestHtmlToPdf/Properties/launchSettings.json
+TestHtmlToPdf/Services/ViewRenderService.cs
+TestHtmlToPdf/TestHtmlToPdf.csproj
+TestHtmlToPdf/TestHtmlToPdf.csproj.user
+TestHtmlToPdf/Views/_ViewImports.cshtml
+TestHtmlToPdf/Views/_ViewStart.cshtml
+TestHtmlToPdf/Views/Home/Index.cshtml
+TestHtmlToPdf/Views/Home/Privacy.cshtml
+TestHtmlToPdf/Views/Shared/_Layout.cshtml
+TestHtmlToPdf/Views/Shared/_Layout.cshtml.css
+TestHtmlToPdf/Views/Shared/_ValidationScriptsPartial.cshtml
+TestHtmlToPdf/Views/Shared/Error.cshtml
+TestHtmlToPdf/Views/TestHtmlToPdf/TestHtmlToPdf.cshtml
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="TestHtmlToPdf.sln">
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36310.24 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestHtmlToPdf", "TestHtmlToPdf\TestHtmlToPdf.csproj", "{19C96FC3-6FC0-49A6-9E55-3A08B50DAE45}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{19C96FC3-6FC0-49A6-9E55-3A08B50DAE45}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{19C96FC3-6FC0-49A6-9E55-3A08B50DAE45}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{19C96FC3-6FC0-49A6-9E55-3A08B50DAE45}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{19C96FC3-6FC0-49A6-9E55-3A08B50DAE45}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {33D331BE-3B5F-4DE5-BB0F-A6E5E5A047E9}
+	EndGlobalSection
+EndGlobal
+</file>
+
+<file path="TestHtmlToPdf/appsettings.Development.json">
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  }
+}
+</file>
+
+<file path="TestHtmlToPdf/appsettings.json">
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
+</file>
+
+<file path="TestHtmlToPdf/Controllers/HomeController.cs">
+using System.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using TestHtmlToPdf.Models;
+using TestHtmlToPdf.Services;
+
+namespace TestHtmlToPdf.Controllers
+{
+	public class HomeController : Controller
+	{
+		private readonly ILogger<HomeController> _logger;
+		private readonly IViewRenderService _viewRenderService;
+
+		public HomeController(ILogger<HomeController> logger, IViewRenderService viewRenderService)
+		{
+			_logger = logger;
+			_viewRenderService = viewRenderService;
+		}
+
+		public IActionResult Index()
+		{
+			return View();
+		}
+
+		public IActionResult Privacy()
+		{
+			return View();
+		}
+
+		[ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+		public IActionResult Error()
+		{
+			return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+		}
+
+		[HttpGet("[controller]/Pdf")]
+		public async Task<IActionResult> Pdf()
+		{
+			var html = await _viewRenderService.RenderToHtmlStringAsync("Home/Index", null, true);
+			return Ok(html);
+		}
+	}
+}
+</file>
+
+<file path="TestHtmlToPdf/Controllers/TestHtmlToPdfController.cs">
+using Microsoft.AspNetCore.Mvc;
+
+namespace TestHtmlToPdf.Controllers
+{
+	public class TestHtmlToPdfController : Controller
+	{
+		public IActionResult Index()
+		{
+			return View();
+		}
+	}
+}
+</file>
+
+<file path="TestHtmlToPdf/Models/ErrorViewModel.cs">
+namespace TestHtmlToPdf.Models
+{
+    public class ErrorViewModel
+    {
+        public string? RequestId { get; set; }
+
+        public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
+    }
+}
+</file>
+
+<file path="TestHtmlToPdf/Program.cs">
+using TestHtmlToPdf.Services;
+
+var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllersWithViews();
+
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IViewRenderService, ViewRenderService>();
+
+var app = builder.Build();
+
+// Configure the HTTP request pipeline.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseHsts();
+}
+
+app.UseHttpsRedirection();
+app.UseRouting();
+
+app.UseAuthorization();
+
+app.MapStaticAssets();
+
+app.MapControllerRoute(
+    name: "default",
+    pattern: "{controller=Home}/{action=Index}/{id?}")
+    .WithStaticAssets();
+
+
+app.Run();
+</file>
+
+<file path="TestHtmlToPdf/Properties/launchSettings.json">
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "http": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "applicationUrl": "http://localhost:5246",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "https": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": true,
+      "applicationUrl": "https://localhost:7037;http://localhost:5246",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
+</file>
+
+<file path="TestHtmlToPdf/Services/ViewRenderService.cs">
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Abstractions;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+using Microsoft.AspNetCore.Mvc.Razor;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+
+namespace TestHtmlToPdf.Services
+{
+	public interface IViewRenderService
+	{
+		Task<string> RenderToHtmlStringAsync(string viewName, object? model = null,
+			bool includeMainLayout = true);
+
+		Task<string> RenderToHtmlStringAsync(string viewName, object? model,
+			ViewDataDictionary viewData, ITempDataDictionary? tempData = null,
+			bool includeMainLayout = true);
+	}
+
+	public class ViewRenderService : IViewRenderService
+	{
+		private readonly IRazorViewEngine _razorViewEngine;
+		private readonly ITempDataProvider _tempDataProvider;
+		private readonly IServiceProvider _serviceProvider;
+		private readonly IHttpContextAccessor _httpContextAccessor;
+
+		public ViewRenderService(
+			IRazorViewEngine razorViewEngine,
+			ITempDataProvider tempDataProvider,
+			IServiceProvider serviceProvider,
+			IHttpContextAccessor httpContextAccessor)
+		{
+			_razorViewEngine = razorViewEngine;
+			_tempDataProvider = tempDataProvider;
+			_serviceProvider = serviceProvider;
+			_httpContextAccessor = httpContextAccessor;
+		}
+
+		public async Task<string> RenderToHtmlStringAsync(string viewName, object? model = null,
+			bool includeMainLayout = true)
+		{
+			var viewData = new ViewDataDictionary(new EmptyModelMetadataProvider(),
+				new ModelStateDictionary());
+			if (model is not null)
+			{
+				viewData.Model = model;
+			}
+
+			return await RenderToHtmlStringAsync(viewName, model, viewData, null, includeMainLayout);
+		}
+
+		public async Task<string> RenderToHtmlStringAsync(string viewName, object? model,
+			ViewDataDictionary viewData, ITempDataDictionary? tempData = null,
+			bool includeMainLayout = true)
+		{
+			var httpContext = _httpContextAccessor.HttpContext ??
+				new DefaultHttpContext { RequestServices = _serviceProvider };
+
+			var actionContext = new ActionContext(httpContext, new RouteData(),
+				new ActionDescriptor());
+
+			// try to get the view using GetView first (for absolute paths)
+			var viewResult = _razorViewEngine.GetView(executingFilePath: null,
+				viewPath: viewName, isMainPage: includeMainLayout);
+
+			// if not found, try FindView (for view names)
+			if (!viewResult.Success)
+			{
+				viewResult = _razorViewEngine.FindView(actionContext, viewName,
+					isMainPage: includeMainLayout);
+			}
+
+			if (!viewResult.Success)
+			{
+				var searchedLocations = viewResult.SearchedLocations;
+				var errorMessage = string.Join(
+					Environment.NewLine,
+					new[] { $"Unable to find view '{viewName}'. The following locations were searched:" }
+						.Concat(searchedLocations));
+				throw new InvalidOperationException(errorMessage);
+			}
+
+			if (model is not null)
+			{
+				viewData.Model = model;
+			}
+
+			await using var sw = new StringWriter();
+
+			var viewContext = new ViewContext(actionContext, viewResult.View, viewData,
+				tempData ?? new TempDataDictionary(httpContext, _tempDataProvider), sw,
+					new HtmlHelperOptions());
+
+			await viewResult.View.RenderAsync(viewContext);
+
+			return sw.ToString();
+		}
+	}
+}
+</file>
+
+<file path="TestHtmlToPdf/TestHtmlToPdf.csproj">
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>
+</file>
+
+<file path="TestHtmlToPdf/TestHtmlToPdf.csproj.user">
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ActiveDebugProfile>https</ActiveDebugProfile>
+    <_SelectedScaffolderID>MvcControllerEmptyScaffolder</_SelectedScaffolderID>
+    <_SelectedScaffolderCategoryPath>root/Common</_SelectedScaffolderCategoryPath>
+    <View_SelectedScaffolderID>RazorViewEmptyScaffolder</View_SelectedScaffolderID>
+    <View_SelectedScaffolderCategoryPath>root/Common/MVC/View</View_SelectedScaffolderCategoryPath>
+  </PropertyGroup>
+</Project>
+</file>
+
+<file path="TestHtmlToPdf/Views/_ViewImports.cshtml">
+@using TestHtmlToPdf
+@using TestHtmlToPdf.Models
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+</file>
+
+<file path="TestHtmlToPdf/Views/_ViewStart.cshtml">
+@{
+    Layout = "_Layout";
+}
+</file>
+
+<file path="TestHtmlToPdf/Views/Home/Index.cshtml">
+@{
+	ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+	<h1 class="display-4">Welcome</h1>
+	<p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+</file>
+
+<file path="TestHtmlToPdf/Views/Home/Privacy.cshtml">
+@{
+	ViewData["Title"] = "Privacy Policy";
+}
+<h1>@ViewData["Title"]</h1>
+
+<p>Use this page to detail your site's privacy policy.</p>
+</file>
+
+<file path="TestHtmlToPdf/Views/Shared/_Layout.cshtml">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TestHtmlToPdf</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/TestHtmlToPdf.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">TestHtmlToPdf</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - TestHtmlToPdf - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+</file>
+
+<file path="TestHtmlToPdf/Views/Shared/_Layout.cshtml.css">
+/* Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
+for details on configuring this project to bundle and minify static web assets. */
+
+a.navbar-brand {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+a {
+  color: #0077cc;
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+.border-top {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.box-shadow {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+button.accept-policy {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
+</file>
+
+<file path="TestHtmlToPdf/Views/Shared/_ValidationScriptsPartial.cshtml">
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+</file>
+
+<file path="TestHtmlToPdf/Views/Shared/Error.cshtml">
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<h1 class="text-danger">Error.</h1>
+<h2 class="text-danger">An error occurred while processing your request.</h2>
+
+@if (Model.ShowRequestId)
+{
+    <p>
+        <strong>Request ID:</strong> <code>@Model.RequestId</code>
+    </p>
+}
+
+<h3>Development Mode</h3>
+<p>
+    Swapping to <strong>Development</strong> environment will display more detailed information about the error that occurred.
+</p>
+<p>
+    <strong>The Development environment shouldn't be enabled for deployed applications.</strong>
+    It can result in displaying sensitive information from exceptions to end users.
+    For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
+    and restarting the app.
+</p>
+</file>
+
+<file path="TestHtmlToPdf/Views/TestHtmlToPdf/TestHtmlToPdf.cshtml">
+@{
+
+}
+
+<div>
+	hello
+</div>
+</file>
+
+</files>

@@ -1,3 +1,4 @@
+using BackgroundTaskQueue.AspNetCore;
 using TestHtmlToPdf.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +9,8 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<IViewRenderService, ViewRenderService>();
 builder.Services.AddSingleton<IHtmlToPdfService, HtmlToPdfService>();
+
+builder.Services.AddOffloadWorkService();
 
 var app = builder.Build();
 
